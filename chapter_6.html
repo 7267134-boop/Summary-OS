@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
     <title>מערכות הפעלה (20594) — פרק 6: קיפאון (Deadlock)</title>
     <meta name="ai-document-summary"
         content="פרק 6 עוסק בקיפאון (Deadlock). הנושאים המפורטים: מודלים של משאבים, בקשה, שימוש ושחרור. הגדרת קיפאון ו-4 תנאי קופמן להתרחשותו (מניעה הדדית, החזק והמתן, אי-חילוץ, המתנה מעגלית). ייצוג בעזרת גרפי הקצאת משאבים וזיהוי מעגלים. אלגוריתם הבנקאי (Banker's Algorithm) מאת דייקסטרה לניהול והימנעות מקיפאון, זיהוי מצבים בטוחים (Safe State) ומצבים לא בטוחים. חסרונות אלגוריתם הבנקאי בסביבות מציאותיות. גישות למניעה: שבירת אחד מתנאי קופמן (כמו הגבלת סדר משאבים כדי למנוע מעגליות). הרעבה (Starvation) ודרכי התמודדות.">
@@ -105,6 +106,10 @@
             transition: all 0.2s;
             margin-bottom: 0.25rem;
             font-size: 0.95rem;
+        }
+
+        .nav-btn.has-video-btn {
+            padding-left: 5rem !important;
         }
 
         .nav-btn:hover {
@@ -421,35 +426,71 @@
                 <div class="nav-group-title">קיפאון ומשאבים</div>
 
                 <div class="relative group group/nav mb-1">
-                    <button onclick="showTab('intro')" id="btn-intro" class="nav-btn active-nav"><span>📖 6.0
+                    <button onclick="showTab('intro')" id="btn-intro" class="nav-btn active-nav has-video-btn"><span>📖 6.0
                             מבוא</span></button>
+                <div class="absolute left-2 top-1/2 -translate-y-1/2 flex items-center gap-1 z-20">
+                    <a href="https://www.youtube.com/watch?v=nEM2DZBq61U&list=PLDjuAVT0_rpg"
+                        target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()"
+                        class="video-btn-hint w-6 h-6 rounded-lg bg-slate-800/90 hover:bg-red-600 text-red-400 hover:text-white border border-red-500/40 hover:border-red-500 flex items-center justify-center shadow-xs transition-all cursor-pointer"
+                        title="צפייה בסרטון הסיכום ב-YouTube - פרק 6.0"
+                        aria-label="צפייה בסרטון הסיכום ב-YouTube - פרק 6.0">
+                        <svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg>
+                    </a>
                     <button onclick="showQuestions('intro', 'מבוא לקיפאון', event)"
-                        class="absolute left-2 top-1/2 -translate-y-1/2 w-6 h-6 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-400 group-hover/nav:text-slate-200 hover:text-white flex items-center justify-center text-xs font-bold transition-all border border-slate-700/50 shadow-sm cursor-pointer z-10"
+                        class="w-6 h-6 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-400 group-hover/nav:text-slate-200 hover:text-white flex items-center justify-center text-xs font-bold transition-all border border-slate-700/50 shadow-sm cursor-pointer"
                         title="שאלות מנחות ללימוד">❓</button>
+                </div>
                 </div>
 
                 <div class="relative group group/nav mb-1">
-                    <button onclick="showTab('resources')" id="btn-resources" class="nav-btn"><span>📦 6.1
+                    <button onclick="showTab('resources')" id="btn-resources" class="nav-btn has-video-btn"><span>📦 6.1
                             משאבים</span></button>
+                <div class="absolute left-2 top-1/2 -translate-y-1/2 flex items-center gap-1 z-20">
+                    <a href="https://www.youtube.com/watch?v=9LS_6pel9-4&list=PLDjuAVT0_rpg"
+                        target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()"
+                        class="video-btn-hint w-6 h-6 rounded-lg bg-slate-800/90 hover:bg-red-600 text-red-400 hover:text-white border border-red-500/40 hover:border-red-500 flex items-center justify-center shadow-xs transition-all cursor-pointer"
+                        title="צפייה בסרטון הסיכום ב-YouTube - פרק 6.1"
+                        aria-label="צפייה בסרטון הסיכום ב-YouTube - פרק 6.1">
+                        <svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg>
+                    </a>
                     <button onclick="showQuestions('resources', 'משאבים במערכת הפעלה', event)"
-                        class="absolute left-2 top-1/2 -translate-y-1/2 w-6 h-6 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-400 group-hover/nav:text-slate-200 hover:text-white flex items-center justify-center text-xs font-bold transition-all border border-slate-700/50 shadow-sm cursor-pointer z-10"
+                        class="w-6 h-6 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-400 group-hover/nav:text-slate-200 hover:text-white flex items-center justify-center text-xs font-bold transition-all border border-slate-700/50 shadow-sm cursor-pointer"
                         title="שאלות מנחות ללימוד">❓</button>
+                </div>
                 </div>
 
                 <div class="relative group group/nav mb-1">
-                    <button onclick="showTab('deadlock-def')" id="btn-deadlock-def" class="nav-btn"><span>🕸️ 6.2 הגדרת
+                    <button onclick="showTab('deadlock-def')" id="btn-deadlock-def" class="nav-btn has-video-btn"><span>🕸️ 6.2 הגדרת
                             קיפאון</span></button>
+                <div class="absolute left-2 top-1/2 -translate-y-1/2 flex items-center gap-1 z-20">
+                    <a href="https://www.youtube.com/watch?v=gumhpW7mD8k&list=PLDjuAVT0_rpg"
+                        target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()"
+                        class="video-btn-hint w-6 h-6 rounded-lg bg-slate-800/90 hover:bg-red-600 text-red-400 hover:text-white border border-red-500/40 hover:border-red-500 flex items-center justify-center shadow-xs transition-all cursor-pointer"
+                        title="צפייה בסרטון הסיכום ב-YouTube - פרק 6.2"
+                        aria-label="צפייה בסרטון הסיכום ב-YouTube - פרק 6.2">
+                        <svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg>
+                    </a>
                     <button onclick="showQuestions('deadlock-def', 'הגדרת קיפאון ו-4 תנאי קופמן', event)"
-                        class="absolute left-2 top-1/2 -translate-y-1/2 w-6 h-6 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-400 group-hover/nav:text-slate-200 hover:text-white flex items-center justify-center text-xs font-bold transition-all border border-slate-700/50 shadow-sm cursor-pointer z-10"
+                        class="w-6 h-6 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-400 group-hover/nav:text-slate-200 hover:text-white flex items-center justify-center text-xs font-bold transition-all border border-slate-700/50 shadow-sm cursor-pointer"
                         title="שאלות מנחות ללימוד">❓</button>
+                </div>
                 </div>
 
                 <div class="relative group group/nav mb-1">
-                    <button onclick="showTab('strategies')" id="btn-strategies" class="nav-btn"><span>🙈 6.3 אסטרטגיות
+                    <button onclick="showTab('strategies')" id="btn-strategies" class="nav-btn has-video-btn"><span>🙈 6.3 אסטרטגיות
                             ובת היענה</span></button>
+                <div class="absolute left-2 top-1/2 -translate-y-1/2 flex items-center gap-1 z-20">
+                    <a href="https://www.youtube.com/watch?v=CleEak608QA&list=PLDjuAVT0_rpg"
+                        target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()"
+                        class="video-btn-hint w-6 h-6 rounded-lg bg-slate-800/90 hover:bg-red-600 text-red-400 hover:text-white border border-red-500/40 hover:border-red-500 flex items-center justify-center shadow-xs transition-all cursor-pointer"
+                        title="צפייה בסרטון הסיכום ב-YouTube - פרק 6.3"
+                        aria-label="צפייה בסרטון הסיכום ב-YouTube - פרק 6.3">
+                        <svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg>
+                    </a>
                     <button onclick="showQuestions('strategies', 'אסטרטגיות טיפול ואלגוריתם היען', event)"
-                        class="absolute left-2 top-1/2 -translate-y-1/2 w-6 h-6 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-400 group-hover/nav:text-slate-200 hover:text-white flex items-center justify-center text-xs font-bold transition-all border border-slate-700/50 shadow-sm cursor-pointer z-10"
+                        class="w-6 h-6 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-400 group-hover/nav:text-slate-200 hover:text-white flex items-center justify-center text-xs font-bold transition-all border border-slate-700/50 shadow-sm cursor-pointer"
                         title="שאלות מנחות ללימוד">❓</button>
+                </div>
                 </div>
             </div>
 
@@ -457,36 +498,72 @@
                 <div class="nav-group-title">אלגוריתמים וסנכרון</div>
 
                 <div class="relative group group/nav mb-1">
-                    <button onclick="showTab('detection')" id="btn-detection" class="nav-btn"><span>🔍 6.4 גילוי
+                    <button onclick="showTab('detection')" id="btn-detection" class="nav-btn has-video-btn"><span>🔍 6.4 גילוי
                             והתאוששות</span></button>
+                <div class="absolute left-2 top-1/2 -translate-y-1/2 flex items-center gap-1 z-20">
+                    <a href="https://www.youtube.com/watch?v=ekGh0mYb3Nk&list=PLDjuAVT0_rpg"
+                        target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()"
+                        class="video-btn-hint w-6 h-6 rounded-lg bg-slate-800/90 hover:bg-red-600 text-red-400 hover:text-white border border-red-500/40 hover:border-red-500 flex items-center justify-center shadow-xs transition-all cursor-pointer"
+                        title="צפייה בסרטון הסיכום ב-YouTube - פרק 6.4"
+                        aria-label="צפייה בסרטון הסיכום ב-YouTube - פרק 6.4">
+                        <svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg>
+                    </a>
                     <button onclick="showQuestions('detection', 'גילוי קיפאון והתאוששות', event)"
-                        class="absolute left-2 top-1/2 -translate-y-1/2 w-6 h-6 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-400 group-hover/nav:text-slate-200 hover:text-white flex items-center justify-center text-xs font-bold transition-all border border-slate-700/50 shadow-sm cursor-pointer z-10"
+                        class="w-6 h-6 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-400 group-hover/nav:text-slate-200 hover:text-white flex items-center justify-center text-xs font-bold transition-all border border-slate-700/50 shadow-sm cursor-pointer"
                         title="שאלות מנחות ללימוד">❓</button>
+                </div>
                 </div>
 
                 <div class="relative group group/nav mb-1">
-                    <button onclick="showTab('avoidance')" id="btn-avoidance" class="nav-btn"><span>🚦 6.5 התחמקות
+                    <button onclick="showTab('avoidance')" id="btn-avoidance" class="nav-btn has-video-btn"><span>🚦 6.5 התחמקות
                             מקיפאון</span></button>
+                <div class="absolute left-2 top-1/2 -translate-y-1/2 flex items-center gap-1 z-20">
+                    <a href="https://www.youtube.com/watch?v=zUUWvQcYC-U&list=PLDjuAVT0_rpg"
+                        target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()"
+                        class="video-btn-hint w-6 h-6 rounded-lg bg-slate-800/90 hover:bg-red-600 text-red-400 hover:text-white border border-red-500/40 hover:border-red-500 flex items-center justify-center shadow-xs transition-all cursor-pointer"
+                        title="צפייה בסרטון הסיכום ב-YouTube - פרק 6.5"
+                        aria-label="צפייה בסרטון הסיכום ב-YouTube - פרק 6.5">
+                        <svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg>
+                    </a>
                     <button onclick="showQuestions('avoidance', 'התחמקות מקיפאון ואלגוריתם הבנקאי', event)"
-                        class="absolute left-2 top-1/2 -translate-y-1/2 w-6 h-6 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-400 group-hover/nav:text-slate-200 hover:text-white flex items-center justify-center text-xs font-bold transition-all border border-slate-700/50 shadow-sm cursor-pointer z-10"
+                        class="w-6 h-6 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-400 group-hover/nav:text-slate-200 hover:text-white flex items-center justify-center text-xs font-bold transition-all border border-slate-700/50 shadow-sm cursor-pointer"
                         title="שאלות מנחות ללימוד">❓</button>
+                </div>
                 </div>
 
                 <div class="relative group group/nav mb-1">
-                    <button onclick="showTab('prevention')" id="btn-prevention" class="nav-btn"><span>🛡️ 6.6 מניעת
+                    <button onclick="showTab('prevention')" id="btn-prevention" class="nav-btn has-video-btn"><span>🛡️ 6.6 מניעת
                             קיפאון</span></button>
+                <div class="absolute left-2 top-1/2 -translate-y-1/2 flex items-center gap-1 z-20">
+                    <a href="https://www.youtube.com/watch?v=hwcBxZvXzl4&list=PLDjuAVT0_rpg"
+                        target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()"
+                        class="video-btn-hint w-6 h-6 rounded-lg bg-slate-800/90 hover:bg-red-600 text-red-400 hover:text-white border border-red-500/40 hover:border-red-500 flex items-center justify-center shadow-xs transition-all cursor-pointer"
+                        title="צפייה בסרטון הסיכום ב-YouTube - פרק 6.6"
+                        aria-label="צפייה בסרטון הסיכום ב-YouTube - פרק 6.6">
+                        <svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg>
+                    </a>
                     <button onclick="showQuestions('prevention', 'מניעת קיפאון ושבירת תנאי קופמן', event)"
-                        class="absolute left-2 top-1/2 -translate-y-1/2 w-6 h-6 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-400 group-hover/nav:text-slate-200 hover:text-white flex items-center justify-center text-xs font-bold transition-all border border-slate-700/50 shadow-sm cursor-pointer z-10"
+                        class="w-6 h-6 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-400 group-hover/nav:text-slate-200 hover:text-white flex items-center justify-center text-xs font-bold transition-all border border-slate-700/50 shadow-sm cursor-pointer"
                         title="שאלות מנחות ללימוד">❓</button>
+                </div>
                 </div>
 
                 <div class="relative group group/nav mb-1">
-                    <button onclick="showTab('other-issues')" id="btn-other-issues" class="nav-btn"><span>🌀 6.7 נושאים
+                    <button onclick="showTab('other-issues')" id="btn-other-issues" class="nav-btn has-video-btn"><span>🌀 6.7 נושאים
                             נוספים</span></button>
+                <div class="absolute left-2 top-1/2 -translate-y-1/2 flex items-center gap-1 z-20">
+                    <a href="https://www.youtube.com/watch?v=iCwAScrPMuA&list=PLDjuAVT0_rpg"
+                        target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()"
+                        class="video-btn-hint w-6 h-6 rounded-lg bg-slate-800/90 hover:bg-red-600 text-red-400 hover:text-white border border-red-500/40 hover:border-red-500 flex items-center justify-center shadow-xs transition-all cursor-pointer"
+                        title="צפייה בסרטון הסיכום ב-YouTube - פרק 6.7"
+                        aria-label="צפייה בסרטון הסיכום ב-YouTube - פרק 6.7">
+                        <svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg>
+                    </a>
                     <button
                         onclick="showQuestions('other-issues', 'נושאים נוספים (Livelock, 2PL, תקשורת, הרעבה)', event)"
-                        class="absolute left-2 top-1/2 -translate-y-1/2 w-6 h-6 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-400 group-hover/nav:text-slate-200 hover:text-white flex items-center justify-center text-xs font-bold transition-all border border-slate-700/50 shadow-sm cursor-pointer z-10"
+                        class="w-6 h-6 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-400 group-hover/nav:text-slate-200 hover:text-white flex items-center justify-center text-xs font-bold transition-all border border-slate-700/50 shadow-sm cursor-pointer"
                         title="שאלות מנחות ללימוד">❓</button>
+                </div>
                 </div>
             </div>
 
@@ -759,7 +836,54 @@
                             </script>
                         </div>
                     </section>
+                
+                <!-- Sub-Chapter Summary Video Card (Embedded YouTube) -->
+                <div class="video-summary-card bg-white rounded-3xl border border-slate-200/90 shadow-sm overflow-hidden mt-8 mb-4">
+                    <div class="px-5 py-4 md:px-6 md:py-4 bg-gradient-to-l from-slate-50 via-white to-sky-50/70 border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-red-600 to-rose-600 text-white flex items-center justify-center shadow-sm shrink-0">
+                                <svg viewBox="0 0 24 24" class="w-5 h-5" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg>
+                            </div>
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-red-50 text-red-700 border border-red-200 text-[11px] font-black">
+                                        <span>🎬</span>
+                                        <span>סרטון סיכום • פרק 6.0</span>
+                                    </span>
+                                    <span class="text-[11px] font-semibold text-slate-500">צפייה ישירה בתוך האתר</span>
+                                </div>
+                                <h3 class="text-base md:text-lg font-black text-slate-900 leading-snug mt-0.5">
+                                    6.0 מבוא לקיפאונות (Deadlocks)
+                                </h3>
+                            </div>
+                        </div>
+                        <a href="https://www.youtube.com/watch?v=nEM2DZBq61U&list=PLDjuAVT0_rpg"
+                            target="_blank" rel="noopener noreferrer"
+                            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-red-600 text-red-600 hover:text-white border border-red-200 hover:border-red-600 text-xs font-extrabold shadow-2xs transition-all shrink-0 cursor-pointer">
+                            <svg viewBox="0 0 24 24" class="w-4 h-4" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg>
+                            <span>פתיחה ב-YouTube</span>
+                            <span class="text-[11px]">↗</span>
+                        </a>
+                    </div>
+                    <div class="p-4 md:p-5 bg-slate-50/70">
+                        <div class="yt-player-slot relative w-full overflow-hidden rounded-2xl border border-slate-200/80 shadow-md"
+                            style="padding-top: 56.25%; background-color: #020617;"
+                            data-yt-id="nEM2DZBq61U"
+                            data-yt-list="PLDjuAVT0_rpg"
+                            data-yt-title="6.0 מבוא לקיפאונות (Deadlocks) - סרטון סיכום">
+                            <iframe
+                                class="yt-summary-iframe absolute inset-0 w-full h-full border-0"
+                                title="6.0 מבוא לקיפאונות (Deadlocks) - סרטון סיכום"
+                                loading="lazy"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                referrerpolicy="strict-origin-when-cross-origin"
+                                allowfullscreen>
+                            </iframe>
+                        </div>
+                    </div>
                 </div>
+
+            </div>
 
                 <!-- 6.1 משאבים -->
                 <div id="tab-resources" class="tab-content">
@@ -946,7 +1070,54 @@
                             </div>
                         </section>
                     </div>
+                
+                <!-- Sub-Chapter Summary Video Card (Embedded YouTube) -->
+                <div class="video-summary-card bg-white rounded-3xl border border-slate-200/90 shadow-sm overflow-hidden mt-8 mb-4">
+                    <div class="px-5 py-4 md:px-6 md:py-4 bg-gradient-to-l from-slate-50 via-white to-sky-50/70 border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-red-600 to-rose-600 text-white flex items-center justify-center shadow-sm shrink-0">
+                                <svg viewBox="0 0 24 24" class="w-5 h-5" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg>
+                            </div>
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-red-50 text-red-700 border border-red-200 text-[11px] font-black">
+                                        <span>🎬</span>
+                                        <span>סרטון סיכום • פרק 6.1</span>
+                                    </span>
+                                    <span class="text-[11px] font-semibold text-slate-500">צפייה ישירה בתוך האתר</span>
+                                </div>
+                                <h3 class="text-base md:text-lg font-black text-slate-900 leading-snug mt-0.5">
+                                    6.1 משאבים (Resources)
+                                </h3>
+                            </div>
+                        </div>
+                        <a href="https://www.youtube.com/watch?v=9LS_6pel9-4&list=PLDjuAVT0_rpg"
+                            target="_blank" rel="noopener noreferrer"
+                            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-red-600 text-red-600 hover:text-white border border-red-200 hover:border-red-600 text-xs font-extrabold shadow-2xs transition-all shrink-0 cursor-pointer">
+                            <svg viewBox="0 0 24 24" class="w-4 h-4" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg>
+                            <span>פתיחה ב-YouTube</span>
+                            <span class="text-[11px]">↗</span>
+                        </a>
+                    </div>
+                    <div class="p-4 md:p-5 bg-slate-50/70">
+                        <div class="yt-player-slot relative w-full overflow-hidden rounded-2xl border border-slate-200/80 shadow-md"
+                            style="padding-top: 56.25%; background-color: #020617;"
+                            data-yt-id="9LS_6pel9-4"
+                            data-yt-list="PLDjuAVT0_rpg"
+                            data-yt-title="6.1 משאבים (Resources) - סרטון סיכום">
+                            <iframe
+                                class="yt-summary-iframe absolute inset-0 w-full h-full border-0"
+                                title="6.1 משאבים (Resources) - סרטון סיכום"
+                                loading="lazy"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                referrerpolicy="strict-origin-when-cross-origin"
+                                allowfullscreen>
+                            </iframe>
+                        </div>
+                    </div>
                 </div>
+
+            </div>
 
                 <!-- 6.2 הגדרת קיפאון -->
                 <div id="tab-deadlock-def" class="tab-content">
@@ -1956,7 +2127,54 @@
                             setTimeout(drawRag, 500);
                         </script>
                     </section>
+                
+                <!-- Sub-Chapter Summary Video Card (Embedded YouTube) -->
+                <div class="video-summary-card bg-white rounded-3xl border border-slate-200/90 shadow-sm overflow-hidden mt-8 mb-4">
+                    <div class="px-5 py-4 md:px-6 md:py-4 bg-gradient-to-l from-slate-50 via-white to-sky-50/70 border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-red-600 to-rose-600 text-white flex items-center justify-center shadow-sm shrink-0">
+                                <svg viewBox="0 0 24 24" class="w-5 h-5" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg>
+                            </div>
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-red-50 text-red-700 border border-red-200 text-[11px] font-black">
+                                        <span>🎬</span>
+                                        <span>סרטון סיכום • פרק 6.2</span>
+                                    </span>
+                                    <span class="text-[11px] font-semibold text-slate-500">צפייה ישירה בתוך האתר</span>
+                                </div>
+                                <h3 class="text-base md:text-lg font-black text-slate-900 leading-snug mt-0.5">
+                                    6.2 הגדרת קיפאון ו-4 תנאי Coffman
+                                </h3>
+                            </div>
+                        </div>
+                        <a href="https://www.youtube.com/watch?v=gumhpW7mD8k&list=PLDjuAVT0_rpg"
+                            target="_blank" rel="noopener noreferrer"
+                            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-red-600 text-red-600 hover:text-white border border-red-200 hover:border-red-600 text-xs font-extrabold shadow-2xs transition-all shrink-0 cursor-pointer">
+                            <svg viewBox="0 0 24 24" class="w-4 h-4" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg>
+                            <span>פתיחה ב-YouTube</span>
+                            <span class="text-[11px]">↗</span>
+                        </a>
+                    </div>
+                    <div class="p-4 md:p-5 bg-slate-50/70">
+                        <div class="yt-player-slot relative w-full overflow-hidden rounded-2xl border border-slate-200/80 shadow-md"
+                            style="padding-top: 56.25%; background-color: #020617;"
+                            data-yt-id="gumhpW7mD8k"
+                            data-yt-list="PLDjuAVT0_rpg"
+                            data-yt-title="6.2 הגדרת קיפאון ו-4 תנאי Coffman - סרטון סיכום">
+                            <iframe
+                                class="yt-summary-iframe absolute inset-0 w-full h-full border-0"
+                                title="6.2 הגדרת קיפאון ו-4 תנאי Coffman - סרטון סיכום"
+                                loading="lazy"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                referrerpolicy="strict-origin-when-cross-origin"
+                                allowfullscreen>
+                            </iframe>
+                        </div>
+                    </div>
                 </div>
+
+            </div>
             </div>
 
             <!-- 6.3 אסטרטגיות ובת היענה -->
@@ -2402,6 +2620,53 @@
                     </section>
 
                 </div>
+            
+                <!-- Sub-Chapter Summary Video Card (Embedded YouTube) -->
+                <div class="video-summary-card bg-white rounded-3xl border border-slate-200/90 shadow-sm overflow-hidden mt-8 mb-4">
+                    <div class="px-5 py-4 md:px-6 md:py-4 bg-gradient-to-l from-slate-50 via-white to-sky-50/70 border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-red-600 to-rose-600 text-white flex items-center justify-center shadow-sm shrink-0">
+                                <svg viewBox="0 0 24 24" class="w-5 h-5" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg>
+                            </div>
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-red-50 text-red-700 border border-red-200 text-[11px] font-black">
+                                        <span>🎬</span>
+                                        <span>סרטון סיכום • פרק 6.3</span>
+                                    </span>
+                                    <span class="text-[11px] font-semibold text-slate-500">צפייה ישירה בתוך האתר</span>
+                                </div>
+                                <h3 class="text-base md:text-lg font-black text-slate-900 leading-snug mt-0.5">
+                                    6.3 אסטרטגיות התמודדות עם קיפאון
+                                </h3>
+                            </div>
+                        </div>
+                        <a href="https://www.youtube.com/watch?v=CleEak608QA&list=PLDjuAVT0_rpg"
+                            target="_blank" rel="noopener noreferrer"
+                            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-red-600 text-red-600 hover:text-white border border-red-200 hover:border-red-600 text-xs font-extrabold shadow-2xs transition-all shrink-0 cursor-pointer">
+                            <svg viewBox="0 0 24 24" class="w-4 h-4" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg>
+                            <span>פתיחה ב-YouTube</span>
+                            <span class="text-[11px]">↗</span>
+                        </a>
+                    </div>
+                    <div class="p-4 md:p-5 bg-slate-50/70">
+                        <div class="yt-player-slot relative w-full overflow-hidden rounded-2xl border border-slate-200/80 shadow-md"
+                            style="padding-top: 56.25%; background-color: #020617;"
+                            data-yt-id="CleEak608QA"
+                            data-yt-list="PLDjuAVT0_rpg"
+                            data-yt-title="6.3 אסטרטגיות התמודדות עם קיפאון - סרטון סיכום">
+                            <iframe
+                                class="yt-summary-iframe absolute inset-0 w-full h-full border-0"
+                                title="6.3 אסטרטגיות התמודדות עם קיפאון - סרטון סיכום"
+                                loading="lazy"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                referrerpolicy="strict-origin-when-cross-origin"
+                                allowfullscreen>
+                            </iframe>
+                        </div>
+                    </div>
+                </div>
+
             </div>
 
             <!-- 6.4 גילוי והתאוששות -->
@@ -2637,6 +2902,53 @@
                         </div>
                     </section>
                 </div>
+            
+                <!-- Sub-Chapter Summary Video Card (Embedded YouTube) -->
+                <div class="video-summary-card bg-white rounded-3xl border border-slate-200/90 shadow-sm overflow-hidden mt-8 mb-4">
+                    <div class="px-5 py-4 md:px-6 md:py-4 bg-gradient-to-l from-slate-50 via-white to-sky-50/70 border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-red-600 to-rose-600 text-white flex items-center justify-center shadow-sm shrink-0">
+                                <svg viewBox="0 0 24 24" class="w-5 h-5" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg>
+                            </div>
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-red-50 text-red-700 border border-red-200 text-[11px] font-black">
+                                        <span>🎬</span>
+                                        <span>סרטון סיכום • פרק 6.4</span>
+                                    </span>
+                                    <span class="text-[11px] font-semibold text-slate-500">צפייה ישירה בתוך האתר</span>
+                                </div>
+                                <h3 class="text-base md:text-lg font-black text-slate-900 leading-snug mt-0.5">
+                                    6.4 זיהוי והתאוששות מקיפאון
+                                </h3>
+                            </div>
+                        </div>
+                        <a href="https://www.youtube.com/watch?v=ekGh0mYb3Nk&list=PLDjuAVT0_rpg"
+                            target="_blank" rel="noopener noreferrer"
+                            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-red-600 text-red-600 hover:text-white border border-red-200 hover:border-red-600 text-xs font-extrabold shadow-2xs transition-all shrink-0 cursor-pointer">
+                            <svg viewBox="0 0 24 24" class="w-4 h-4" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg>
+                            <span>פתיחה ב-YouTube</span>
+                            <span class="text-[11px]">↗</span>
+                        </a>
+                    </div>
+                    <div class="p-4 md:p-5 bg-slate-50/70">
+                        <div class="yt-player-slot relative w-full overflow-hidden rounded-2xl border border-slate-200/80 shadow-md"
+                            style="padding-top: 56.25%; background-color: #020617;"
+                            data-yt-id="ekGh0mYb3Nk"
+                            data-yt-list="PLDjuAVT0_rpg"
+                            data-yt-title="6.4 זיהוי והתאוששות מקיפאון - סרטון סיכום">
+                            <iframe
+                                class="yt-summary-iframe absolute inset-0 w-full h-full border-0"
+                                title="6.4 זיהוי והתאוששות מקיפאון - סרטון סיכום"
+                                loading="lazy"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                referrerpolicy="strict-origin-when-cross-origin"
+                                allowfullscreen>
+                            </iframe>
+                        </div>
+                    </div>
+                </div>
+
             </div>
 
             <!-- 6.5 התחמקות מקיפאון -->
@@ -3332,6 +3644,53 @@
                         </script>
                     </section>
                 </div>
+            
+                <!-- Sub-Chapter Summary Video Card (Embedded YouTube) -->
+                <div class="video-summary-card bg-white rounded-3xl border border-slate-200/90 shadow-sm overflow-hidden mt-8 mb-4">
+                    <div class="px-5 py-4 md:px-6 md:py-4 bg-gradient-to-l from-slate-50 via-white to-sky-50/70 border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-red-600 to-rose-600 text-white flex items-center justify-center shadow-sm shrink-0">
+                                <svg viewBox="0 0 24 24" class="w-5 h-5" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg>
+                            </div>
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-red-50 text-red-700 border border-red-200 text-[11px] font-black">
+                                        <span>🎬</span>
+                                        <span>סרטון סיכום • פרק 6.5</span>
+                                    </span>
+                                    <span class="text-[11px] font-semibold text-slate-500">צפייה ישירה בתוך האתר</span>
+                                </div>
+                                <h3 class="text-base md:text-lg font-black text-slate-900 leading-snug mt-0.5">
+                                    6.5 הימנעות מקיפאון ואלגוריתם הבנקאי
+                                </h3>
+                            </div>
+                        </div>
+                        <a href="https://www.youtube.com/watch?v=zUUWvQcYC-U&list=PLDjuAVT0_rpg"
+                            target="_blank" rel="noopener noreferrer"
+                            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-red-600 text-red-600 hover:text-white border border-red-200 hover:border-red-600 text-xs font-extrabold shadow-2xs transition-all shrink-0 cursor-pointer">
+                            <svg viewBox="0 0 24 24" class="w-4 h-4" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg>
+                            <span>פתיחה ב-YouTube</span>
+                            <span class="text-[11px]">↗</span>
+                        </a>
+                    </div>
+                    <div class="p-4 md:p-5 bg-slate-50/70">
+                        <div class="yt-player-slot relative w-full overflow-hidden rounded-2xl border border-slate-200/80 shadow-md"
+                            style="padding-top: 56.25%; background-color: #020617;"
+                            data-yt-id="zUUWvQcYC-U"
+                            data-yt-list="PLDjuAVT0_rpg"
+                            data-yt-title="6.5 הימנעות מקיפאון ואלגוריתם הבנקאי - סרטון סיכום">
+                            <iframe
+                                class="yt-summary-iframe absolute inset-0 w-full h-full border-0"
+                                title="6.5 הימנעות מקיפאון ואלגוריתם הבנקאי - סרטון סיכום"
+                                loading="lazy"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                referrerpolicy="strict-origin-when-cross-origin"
+                                allowfullscreen>
+                            </iframe>
+                        </div>
+                    </div>
+                </div>
+
             </div>
 
             <!-- 6.6 מניעת קיפאון -->
@@ -3474,6 +3833,53 @@
                         </section>
                     </div>
                 </div>
+            
+                <!-- Sub-Chapter Summary Video Card (Embedded YouTube) -->
+                <div class="video-summary-card bg-white rounded-3xl border border-slate-200/90 shadow-sm overflow-hidden mt-8 mb-4">
+                    <div class="px-5 py-4 md:px-6 md:py-4 bg-gradient-to-l from-slate-50 via-white to-sky-50/70 border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-red-600 to-rose-600 text-white flex items-center justify-center shadow-sm shrink-0">
+                                <svg viewBox="0 0 24 24" class="w-5 h-5" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg>
+                            </div>
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-red-50 text-red-700 border border-red-200 text-[11px] font-black">
+                                        <span>🎬</span>
+                                        <span>סרטון סיכום • פרק 6.6</span>
+                                    </span>
+                                    <span class="text-[11px] font-semibold text-slate-500">צפייה ישירה בתוך האתר</span>
+                                </div>
+                                <h3 class="text-base md:text-lg font-black text-slate-900 leading-snug mt-0.5">
+                                    6.6 מניעת קיפאון (Prevention)
+                                </h3>
+                            </div>
+                        </div>
+                        <a href="https://www.youtube.com/watch?v=hwcBxZvXzl4&list=PLDjuAVT0_rpg"
+                            target="_blank" rel="noopener noreferrer"
+                            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-red-600 text-red-600 hover:text-white border border-red-200 hover:border-red-600 text-xs font-extrabold shadow-2xs transition-all shrink-0 cursor-pointer">
+                            <svg viewBox="0 0 24 24" class="w-4 h-4" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg>
+                            <span>פתיחה ב-YouTube</span>
+                            <span class="text-[11px]">↗</span>
+                        </a>
+                    </div>
+                    <div class="p-4 md:p-5 bg-slate-50/70">
+                        <div class="yt-player-slot relative w-full overflow-hidden rounded-2xl border border-slate-200/80 shadow-md"
+                            style="padding-top: 56.25%; background-color: #020617;"
+                            data-yt-id="hwcBxZvXzl4"
+                            data-yt-list="PLDjuAVT0_rpg"
+                            data-yt-title="6.6 מניעת קיפאון (Prevention) - סרטון סיכום">
+                            <iframe
+                                class="yt-summary-iframe absolute inset-0 w-full h-full border-0"
+                                title="6.6 מניעת קיפאון (Prevention) - סרטון סיכום"
+                                loading="lazy"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                referrerpolicy="strict-origin-when-cross-origin"
+                                allowfullscreen>
+                            </iframe>
+                        </div>
+                    </div>
+                </div>
+
             </div>
 
             <!-- 6.7 נושאים נוספים -->
@@ -3692,6 +4098,53 @@
                         </div>
                     </div>
                 </div>
+            
+                <!-- Sub-Chapter Summary Video Card (Embedded YouTube) -->
+                <div class="video-summary-card bg-white rounded-3xl border border-slate-200/90 shadow-sm overflow-hidden mt-8 mb-4">
+                    <div class="px-5 py-4 md:px-6 md:py-4 bg-gradient-to-l from-slate-50 via-white to-sky-50/70 border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-red-600 to-rose-600 text-white flex items-center justify-center shadow-sm shrink-0">
+                                <svg viewBox="0 0 24 24" class="w-5 h-5" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg>
+                            </div>
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-red-50 text-red-700 border border-red-200 text-[11px] font-black">
+                                        <span>🎬</span>
+                                        <span>סרטון סיכום • פרק 6.7</span>
+                                    </span>
+                                    <span class="text-[11px] font-semibold text-slate-500">צפייה ישירה בתוך האתר</span>
+                                </div>
+                                <h3 class="text-base md:text-lg font-black text-slate-900 leading-snug mt-0.5">
+                                    6.7 סוגיות נוספות – נעילה דו-שלבית, Livelock והרעבה
+                                </h3>
+                            </div>
+                        </div>
+                        <a href="https://www.youtube.com/watch?v=iCwAScrPMuA&list=PLDjuAVT0_rpg"
+                            target="_blank" rel="noopener noreferrer"
+                            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-red-600 text-red-600 hover:text-white border border-red-200 hover:border-red-600 text-xs font-extrabold shadow-2xs transition-all shrink-0 cursor-pointer">
+                            <svg viewBox="0 0 24 24" class="w-4 h-4" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg>
+                            <span>פתיחה ב-YouTube</span>
+                            <span class="text-[11px]">↗</span>
+                        </a>
+                    </div>
+                    <div class="p-4 md:p-5 bg-slate-50/70">
+                        <div class="yt-player-slot relative w-full overflow-hidden rounded-2xl border border-slate-200/80 shadow-md"
+                            style="padding-top: 56.25%; background-color: #020617;"
+                            data-yt-id="iCwAScrPMuA"
+                            data-yt-list="PLDjuAVT0_rpg"
+                            data-yt-title="6.7 סוגיות נוספות – נעילה דו-שלבית, Livelock והרעבה - סרטון סיכום">
+                            <iframe
+                                class="yt-summary-iframe absolute inset-0 w-full h-full border-0"
+                                title="6.7 סוגיות נוספות – נעילה דו-שלבית, Livelock והרעבה - סרטון סיכום"
+                                loading="lazy"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                referrerpolicy="strict-origin-when-cross-origin"
+                                allowfullscreen>
+                            </iframe>
+                        </div>
+                    </div>
+                </div>
+
             </div>
 
             <!-- 6.8 מילון מושגים -->
@@ -9004,7 +9457,68 @@
                 if (e.key === 'Escape') closeQuestionsModal();
             });
 
-            function showTab(tabId) {
+                    function pauseAllSummaryVideos() {
+            document.querySelectorAll('.yt-summary-iframe').forEach(frame => {
+                try {
+                    frame.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'pauseVideo', args: [] }), '*');
+                } catch (e) { }
+            });
+        }
+
+        function initYouTubeSummaryPlayers() {
+            const isHttpOrigin = (window.location.protocol === 'http:' || window.location.protocol === 'https:')
+                && window.location.origin && window.location.origin !== 'null';
+
+            document.querySelectorAll('.yt-player-slot[data-yt-id]').forEach(slot => {
+                const videoId = slot.getAttribute('data-yt-id');
+                const listId = slot.getAttribute('data-yt-list') || '';
+                const title = slot.getAttribute('data-yt-title') || 'סרטון סיכום';
+                const watchUrl = 'https://www.youtube.com/watch?v=' + encodeURIComponent(videoId) + (listId ? '&list=' + encodeURIComponent(listId) : '');
+                const iframe = slot.querySelector('.yt-summary-iframe');
+
+                if (isHttpOrigin && iframe) {
+                    const params = new URLSearchParams({
+                        rel: '0',
+                        enablejsapi: '1',
+                        origin: window.location.origin
+                    });
+                    iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+                    if (!iframe.getAttribute('src')) {
+                        iframe.src = 'https://www.youtube.com/embed/' + encodeURIComponent(videoId) + '?' + params.toString();
+                    }
+                } else if (!isHttpOrigin && !slot.dataset.ytFallbackReady) {
+                    slot.dataset.ytFallbackReady = '1';
+                    slot.innerHTML = `
+                        <a href="${watchUrl}" target="_blank" rel="noopener noreferrer"
+                            class="group absolute inset-0 block w-full h-full overflow-hidden"
+                            title="${title}">
+                            <img src="https://i.ytimg.com/vi/${videoId}/maxresdefault.jpg"
+                                onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://i.ytimg.com/vi/${videoId}/hqdefault.jpg';}"
+                                alt="${title}"
+                                class="w-full h-full object-cover opacity-90 group-hover:opacity-100 group-hover:scale-[1.02] transition-all duration-300" />
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-black/10 flex flex-col items-center justify-center p-4">
+                                <div class="w-16 h-12 md:w-20 md:h-14 rounded-2xl bg-red-600/95 group-hover:bg-red-600 group-hover:scale-110 text-white flex items-center justify-center shadow-2xl transition-all duration-200">
+                                    <svg viewBox="0 0 24 24" class="w-8 h-8 md:w-10 md:h-10" fill="currentColor" aria-hidden="true">
+                                        <path d="M8 5.14v14l11-7-11-7z"/>
+                                    </svg>
+                                </div>
+                                <div class="mt-3 px-3 py-1 rounded-full bg-black/75 backdrop-blur-xs text-white text-xs font-bold border border-white/20 text-center">
+                                    לחצו לצפייה ב-YouTube (בפתיחת קובץ מקומי file:// YouTube חוסם הטמעה — שגיאה 153)
+                                </div>
+                            </div>
+                        </a>`;
+                }
+            });
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initYouTubeSummaryPlayers);
+        } else {
+            initYouTubeSummaryPlayers();
+        }
+
+        function showTab(tabId) {
+            pauseAllSummaryVideos();
                 // Hide all tabs
                 document.querySelectorAll('.tab-content').forEach(tab => {
                     tab.classList.remove('active');
