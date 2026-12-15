@@ -508,15 +508,15 @@
     </button>
 
     <!-- Main Content Area -->
-    <main class="flex-1 overflow-y-auto scroll-smooth bg-white relative">
+    <main class="flex-1 overflow-y-auto scroll-smooth bg-slate-100/80 relative p-4 sm:p-6 lg:p-8">
         <!-- Floating Header Background -->
         <div
             class="absolute top-0 left-0 right-0 h-96 bg-gradient-to-b from-blue-100/50 to-transparent -z-10 pointer-events-none">
         </div>
 
-        <div class="max-w-5xl mx-auto p-8 lg:p-12 pb-24">
+        <div class="max-w-5xl mx-auto bg-white border border-slate-200/90 rounded-2xl shadow-sm p-6 md:p-8 lg:p-10 relative">
 
-            <div id="content-area" class="relative min-h-[60vh]">
+            <div id="content-area" class="relative">
 
                 <div id="tab-intro" class="tab-content active">
                     <header
@@ -8486,60 +8486,6 @@
         // Main initialization & event listeners
         // ==========================================
         window.addEventListener('load', () => {
-            const tabs_elements = [];
-            const seenIds = new Set();
-            document.querySelectorAll('.tab-content').forEach(el => {
-                const id = el.id;
-                if (id && !seenIds.has(id)) {
-                    seenIds.add(id);
-                    tabs_elements.push(el);
-                }
-            });
-
-            tabs_elements.forEach((tab, index) => {
-                const navContainer = document.createElement('div');
-                navContainer.className = 'flex justify-between items-center mt-12 pt-6 border-t border-slate-200';
-
-                // Previous Button
-                if (index > 0) {
-                    const prevTabId = tabs_elements[index - 1].id.replace('tab-', '');
-                    const prevBtn = document.createElement('button');
-                    prevBtn.onclick = () => showTab(prevTabId);
-                    prevBtn.className = 'nav-btn-prev flex items-center gap-2 px-5 py-2.5 rounded-lg border border-slate-200 bg-white text-slate-700 font-medium hover:bg-slate-50 hover:text-slate-900 hover:border-slate-300 transition-all duration-200 shadow-sm text-sm cursor-pointer';
-                    prevBtn.innerHTML = `
-                        <svg class="w-4 h-4 rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
-                        </svg>
-                        <span>הקודם</span>
-                    `;
-                    navContainer.appendChild(prevBtn);
-                } else {
-                    const placeholder = document.createElement('div');
-                    placeholder.className = 'w-10 invisible';
-                    navContainer.appendChild(placeholder);
-                }
-
-                // Next Button
-                if (index < tabs_elements.length - 1) {
-                    const nextTabId = tabs_elements[index + 1].id.replace('tab-', '');
-                    const nextBtn = document.createElement('button');
-                    nextBtn.onclick = () => showTab(nextTabId);
-                    nextBtn.className = 'nav-btn-next flex items-center gap-2 px-5 py-2.5 rounded-lg bg-blue-600 text-white font-medium hover:bg-blue-700 hover:shadow-lg hover:shadow-blue-500/20 active:scale-[0.98] transition-all duration-200 shadow-sm text-sm cursor-pointer';
-                    nextBtn.innerHTML = `
-                        <span>הבא</span>
-                        <svg class="w-4 h-4 rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-                        </svg>
-                    `;
-                    navContainer.appendChild(nextBtn);
-                } else {
-                    const placeholder = document.createElement('div');
-                    placeholder.className = 'w-10 invisible';
-                    navContainer.appendChild(placeholder);
-                }
-
-                tab.appendChild(navContainer);
-            });
 
             // 1. Static toggleBtn used in HTML
 
@@ -8548,7 +8494,7 @@
             if (isCollapsed) {
                 document.body.classList.add('sidebar-collapsed');
             }
-            updateToggleBtnIcon(isCollapsed);
+            if (typeof updateToggleBtnIcon === 'function') updateToggleBtnIcon(isCollapsed);
 
             document.querySelectorAll('details').forEach(details => {
                 details.addEventListener('toggle', (e) => {
@@ -8569,6 +8515,7 @@
             localStorage.setItem('sidebarCollapsed', isCollapsed);
         }
     </script>
+    <script src="chapter-nav.js"></script>
     <script src="ai_widget.js"></script>
 </body>
 
